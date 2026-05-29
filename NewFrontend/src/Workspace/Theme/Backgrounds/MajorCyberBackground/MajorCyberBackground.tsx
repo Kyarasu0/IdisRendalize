@@ -19,6 +19,7 @@ type Particle = {
 export const MajorCyberBackground = () => {
   // canvasを直接操作するための参照(毎フレーム描画などの処理はDOMを直接触ったほうが動作が軽い)
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const isMobile = window.innerWidth < 768;
 
   useEffect(() => {
     // ================================
@@ -42,7 +43,8 @@ export const MajorCyberBackground = () => {
     // Array.from({ length: n }, () => {});
     // Array.from(<配列の長さ>, <1要素ごとに実行する関数>);
     // パーティクル数
-    const particleCount = 60;
+    const particleCount = isMobile ? 30 : 60;
+    const connectionDistance = isMobile ? 80 : 150;
     const particles: Particle[] = Array.from({ length: particleCount }, () => {
       return {
         x: Math.random() * width,
@@ -67,7 +69,7 @@ export const MajorCyberBackground = () => {
       // 細さの設定
       ctx.lineWidth = 1;
       // 間隔の設定
-      const gridSize = 50;
+      const gridSize = isMobile ? 80 : 50;
 
       // 縦線
       for (let x = 0; x < width; x += gridSize) {
@@ -125,7 +127,7 @@ export const MajorCyberBackground = () => {
           const dy = p.y - p2.y;
           const distance = Math.sqrt(dx * dx + dy * dy);
 
-          if (distance < 150) {
+          if (distance < connectionDistance) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);

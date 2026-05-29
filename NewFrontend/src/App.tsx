@@ -1,67 +1,152 @@
 // 基本的な関数をインポート
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, useSearchParams } from "react-router-dom";
+import { useEffect } from "react";
 import { AnimatePresence } from "framer-motion";
 // 各Registryをインポート
-import { PagesRegistry } from "./Core/Registries/AxisRegistries/PagesRegistry";
+import { OverviewPagesRegistry } from "./Core/Registries/AxisRegistries/OverviewPagesRegistry";
 import { BackgroundsRegistry } from "./Core/Registries/AxisRegistries/BackgroundsRegistry";
 import { CursorsRegistry } from "./Core/Registries/AxisRegistries/CursorsRegistry";
 import { AppearancesRegistry } from "./Core/Registries/AxisRegistries/AppearancesRegistry";
 import { TransitionsRegistry } from "./Core/Registries/AxisRegistries/TransitionsRegistry";
-import { FunctionsRegistry } from "./Core/Registries/AxisRegistries/FunctionsRegistry";
 // Contextをインポート
 import { AppearanceContext } from "./Core/Contexts/AppearanceContext";
 // ページ用のアウトラインをインポート
-import { SharpOneAxisOutline } from "./Core/Outlines/AxisOutlines/SharpOneAxisOutline";
+import { OverviewOutline } from "./Core/Outlines/AxisOutlines/OverviewOutline";
 // デザインに関するファイルをインポート
 import styles from "./App.module.css";
 
-// =============================
-// AnimatedRoutes（構造そのまま）
-// =============================
-function AnimatedRoutes({
+function Renderer({
   Transition,
 }: {
   Transition: React.ElementType;
 }) {
-  // 関数のレジストリの適応
-  const functions = FunctionsRegistry();
-  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const mode = searchParams.get("mode") ?? "web";
+
+  switch (mode) {
+    case "slide":
+      return (
+        <SlideRenderer
+          Transition={Transition}
+        />
+      );
+
+    default:
+      return (
+        <WebRenderer
+          Transition={Transition}
+        />
+      );
+  }
+}
+
+function WebRenderer({
+  Transition,
+}: {
+  Transition: React.ElementType;
+}) {
+  return (
+    <div style={{width: "100%", height: "100%"}}>
+      {OverviewOutline.map((route) => {
+        const Page = OverviewPagesRegistry[route.page];
+
+        return (
+          <section
+            key={route.path}
+            style={{width: "100%", height: "100%"}}
+          >
+            <Transition>
+              <Page />
+            </Transition>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+function SlideRenderer({
+  Transition,
+}: {
+  Transition: React.ElementType;
+}) {
+  const [searchParams, setSearchParams] =
+    useSearchParams();
+
+  const pageIndex = Number(
+    searchParams.get("page") ?? 0
+  );
+
+  const route =
+    OverviewOutline[pageIndex];
+
+  const Page = OverviewPagesRegistry[route.page];
+
+  const movePage = (delta: number) => {
+    const next = pageIndex + delta;
+
+    if (
+      next < 0 ||
+      next >= OverviewOutline.length
+    ) {
+      return;
+    }
+
+    setSearchParams({
+      mode: "slide",
+      page: String(next),
+    });
+  };
+
+  // =============================
+  // キーボード操作
+  // =============================
+  useEffect(() => {
+    const handleKeyDown = (
+      event: KeyboardEvent
+    ) => {
+      switch (event.key) {
+        case "ArrowRight":
+        case "ArrowDown":
+        case " ":
+          movePage(1);
+          break;
+
+        case "ArrowLeft":
+        case "ArrowUp":
+          movePage(-1);
+          break;
+      }
+    };
+
+    window.addEventListener(
+      "keydown",
+      handleKeyDown
+    );
+
+    return () => {
+      window.removeEventListener(
+        "keydown",
+        handleKeyDown
+      );
+    };
+  }, [pageIndex]);
 
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        {SharpOneAxisOutline.map((route) => {
-          const Page = PagesRegistry[route.page] as React.ComponentType<any>;
-
-          // --- 関数差し替え処理 ---
-          const props = { ...(route.props || {}) };
-          // props内の文字列キーを関数へ変換
-          Object.keys(props).forEach((key) => {
-            const value = props[key];
-            if (
-              // その引数が関数レジストリに存在するかを検知
-              typeof value === "string" &&
-              value in functions
-            ) {
-              // 存在した場合は関数名文字列から実際の関数に差し替え
-              props[key] = functions[value as keyof typeof functions];
-            }
-          });
-
-          return (
-            <Route
-              key={route.path}
-              path={route.path}
-              element={
-                <Transition>
-                   <Page {...props} />
-                </Transition>
-              }
-            />
-          );
-        })}
-      </Routes>
-    </AnimatePresence>
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        overflow: "hidden",
+        position: "relative",
+      }}
+    >
+      <AnimatePresence mode="wait">
+        <Transition key={pageIndex}>
+          <Page />
+        </Transition>
+      </AnimatePresence>
+    </div>
   );
 }
 
@@ -103,7 +188,8 @@ export default function App() {
           <Cursor />
           <main className={styles.main}>
             {/* 子要素のwidth, heightを上手く効かせる */}
-            <AnimatedRoutes Transition={Transition} />
+            {/* <AnimatedRoutes Transition={Transition} /> */}
+            <Renderer Transition={Transition} />
           </main>
 
         </div>
