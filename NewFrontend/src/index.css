@@ -1,0 +1,20 @@
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  z-index: -99;
+}
+
+p{
+  margin: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+.font-anonymous {
+  font-family: 'Anonymous Pro', monospace !important;
+}

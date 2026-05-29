@@ -1,0 +1,41 @@
+/* =====================================================================
+Components/3-Organisms/Control/UserInfoForm/UserInfoForm.module.css
+===================================================================== */
+
+.userSetupContainer{
+    /* 大きさ設定 */
+    width: 100%;
+    height: 100%;
+
+    /* 要素配置設定 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cyberFormCard{
+    /* 大きさ設定 */
+    width: 28%;
+    height: 75%;
+
+    /* 要素配置設定 */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.form{
+    /* 要素配置設定 */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    /* 余白設定 */
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.form button{
+    /* 余白設定 */
+    margin-top: 2rem;
+}

@@ -1,0 +1,396 @@
+/* ==========================================================================
+   Firewall.module.css
+========================================================================== */
+
+/* ==========================================================================
+   Root
+========================================================================== */
+
+.firewallContainer{
+  /* 大きさ設定 */
+  width: 100%;
+  height: 100%;
+
+  /* 要素配置設定 */
+  display: flex;
+  position: relative;
+
+  /* 文字設定 */
+  color: var(--cyan);
+  font-family: var(--secondary);
+}
+
+/* ==========================================================================
+   Panels
+========================================================================== */
+
+.frontLayer,
+.backLayer{
+  /* 大きさ設定 */
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+
+  /* 要素配置設定 */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: absolute;
+  inset: 0;
+
+  /* 余白設定 */
+  padding: 0.5rem;
+
+  /* 詳細設定 */
+  overflow: hidden;
+}
+
+/* 左 */
+.backLayer{
+    /* 要素配置設定 */
+    align-items: center;
+
+    /* 配置基準設定 */
+    z-index: -1;
+}
+
+/* 右 */
+.frontLayer{
+    /* 要素配置設定 */
+    align-items: center;
+}
+
+/* ==========================================================================
+   Back Layer
+========================================================================== */
+
+/* ---------- シールドエリア ---------- */
+.shieldArea{
+    /* 大きさ設定 */
+    width: 100%;
+    height: 100%;
+
+    /* 要素配置設定 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.shieldCore{
+    /* 大きさ設定 */
+    width: 140px;
+    height: 140px;
+
+    /* バックグラウンド設定 */
+    background:
+        radial-gradient(
+            circle,
+            var(--black),
+            var(--cyan_opWeak)
+        );
+
+    /* 要素配置設定 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+
+    /* 配置基準設定 */
+    z-index: 2;
+
+    /* 装飾設定 */
+    border-radius: 999px;
+    box-shadow:
+        0 0 40px var(--cyan_opMid),
+        inset 0 0 25px var(--cyan_opMid);
+
+    /* 文字設定 */
+    color: var(--cyan);
+}
+
+/* ---------- リング共通 ---------- */
+/* リング共通 */
+.ring{
+    /* 配置基準設定 */
+    position: absolute;
+
+    /* 装飾設定 */
+    border-radius: 999px;
+    border: 1px solid var(--cyan_opMid);
+}
+
+/* 外リング */
+.ringOuter{
+    /* 大きさ設定 */
+    width: 280px;
+    height: 280px;
+
+    /* アニメーション設定 */
+    animation: rotateSlow 14s linear infinite;
+}
+
+/* 内リング */
+.ringInner{
+    /* 大きさ設定 */
+    width: 200px;
+    height: 200px;
+
+    /* 大きさ設定 */
+    border-style: dashed;
+
+    /* アニメーション設定 */
+    animation: rotateReverse 10s linear infinite;
+}
+
+/* ==========================================================================
+   Stats
+========================================================================== */
+
+.stats{
+    /* 大きさ設定 */
+    width: 100%;
+
+    /* 要素配置設定 */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.statBox{
+    /* 要素配置設定 */
+    display: flex;
+    flex-direction: column;
+
+    /* 余白設定 */
+    gap: 0.75rem;
+    padding: 1rem;
+}
+
+.statNumber{
+    /* 文字設定 */
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.sectionLabel{
+    /* 文字設定 */
+    font-size: 1rem;
+    letter-spacing: 0.25em;
+}
+
+/* ==========================================================================
+   Form
+========================================================================== */
+
+.form{
+    /* 大きさ設定 */
+    width: 100%;
+    height: 15%;
+
+    /* 要素配置設定 */
+    display: flex;
+    flex-direction: column;
+
+    /* 余白設定 */
+    gap: 1rem;
+}
+
+.firewallInput{
+    /* 大きさ設定 */
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================================================
+   Buttons
+========================================================================== */
+
+.removeBtn{
+    /* 要素配置設定 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* 装飾設定 */
+    border: none;
+    cursor: pointer;
+
+    /* アニメーション設定 */
+    transition: 0.2s;
+}
+
+/* remove */
+.removeBtn{
+    /* 大きさ設定 */
+    width: 3rem;
+    height: 100%;
+
+    /* バックグラウンド設定 */
+    background: var(--red_opWeak);
+
+    /* 文字設定 */
+    color: var(--red);
+}
+
+.removeBtn:hover{
+    background: var(--red_opMid);
+}
+
+/* ==========================================================================
+   Warning
+========================================================================== */
+
+.warning{
+    /* 大きさ設定 */
+    width: 100%;
+    box-sizing: border-box;
+
+    /* 文字設定 */
+    font-size: 1.5rem;
+}
+
+/* ==========================================================================
+   List
+========================================================================== */
+
+.list{
+    /* 大きさ設定 */
+    width: 100%;
+
+    /* 要素配置設定 */
+    display: flex;
+    flex-direction: column;
+
+    /* 余白設定 */
+    gap: 0.75rem;
+}
+
+/* ==========================================================================
+   Slot
+========================================================================== */
+
+.ipWrapper{
+    /* 大きさ設定 */
+    width: 100%;
+    height: 100%;
+
+    /* バックグラウンド設定 */
+    background: var(--red_opWeak);
+
+    /* 要素配置設定 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* 装飾設定 */
+    border: 1px solid var(--red);
+}
+
+.ipSlot{
+    /* 大きさ設定 */
+    min-height: 3.5rem;
+
+    /* 要素配置設定 */
+    display: flex;
+    flex: 1;
+    align-items: center;
+    position: relative;
+
+    /* 余白設定 */
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.empty{
+    /* 配置要素設定 */
+    justify-content: center;
+
+    /* 装飾設定 */
+    opacity: 0.5;
+}
+
+.emptyText{
+    /* 文字設定 */
+    letter-spacing: 0.2rem;
+}
+
+.blocked{
+    /* 詳細設定 */
+    overflow: hidden;
+}
+
+.blockedLine{
+    /* 大きさ設定 */
+    width: 3px;
+    align-self: stretch;
+
+    /* バックグラウンド設定 */
+    background:
+        linear-gradient(
+            to bottom,
+            var(--red),
+            var(--yellow)
+        );
+
+    /* 装飾設定 */
+    border-radius: 999px;
+    box-shadow:
+        0 0 14px var(--red);
+}
+
+.blockedInfo{
+    /* 大きさ設定 */
+    flex: 1;
+
+    /* 要素配置設定 */
+    display: flex;
+    flex-direction: column;
+
+    /* 余白設定 */
+    gap: 0.5rem;
+}
+
+.blockedLabel{
+    /* 文字設定 */
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--red);
+}
+
+.blockedIP{
+    /*文字設定*/
+    font-size: 1.5rem;
+    color: var(--red);
+    text-shadow: 0 0 10px var(--red);
+}
+
+/* ==========================================================================
+   Icon
+========================================================================== */
+
+.icon{
+    color: var(--cyan);
+}
+
+/* ==========================================================================
+   Animation
+========================================================================== */
+
+@keyframes rotateSlow{
+    from{
+        transform: rotate(0deg);
+    }
+    to{
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rotateReverse{
+    from{
+        transform: rotate(360deg);
+    }
+    to{
+        transform: rotate(0deg);
+    }
+}

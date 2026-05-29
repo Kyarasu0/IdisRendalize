@@ -1,0 +1,295 @@
+/* =========================================================================
+    Components/2-Molecules/Windows/GlassWindow/GlassWindow.module.css
+========================================================================= */
+
+/* メインコンテナ */
+.window {
+    /* 大きさ設定 */
+    width: 0%;
+    height: 1px;
+
+    /* 要素配置設定 */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    /* 装飾設定 */
+    backdrop-filter: blur(0px);
+    background: var(--black_opWeak);
+
+    overflow: hidden;
+}
+
+/* ========================================
+   中身
+======================================== */
+
+.header,
+.content {
+    opacity: 1;
+    transition:
+        opacity 0.2s ease,
+        filter 0.2s ease;
+
+    filter: blur(0);
+}
+
+.opening .header,
+.opening .content,
+.closed .header,
+.closed .content {
+    opacity: 0;
+    filter: blur(1rem);
+}
+
+.opening {
+    animation:
+        openWidth 0.35s ease-out forwards,
+        openHeight 0.35s ease-out forwards 0.35s;
+}
+
+.opened {
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(16px);
+}
+
+.closing {
+    animation: closeWindow 0.4s ease forwards;
+}
+
+.closed {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.scanLine {
+    /* 大きさ設定 */
+    width: 100%;
+    height: 1px;
+    background-size: 200% 100%;
+
+    /* 要素配置設定 */
+    position: absolute;
+    left: 0;
+
+    /* 詳細設定 */
+    pointer-events: none;
+
+    /* アニメーション設定 */
+    animation: gradientMove 3s linear infinite;
+}
+
+.windowParts{
+    z-index: 10;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+    /* 大きさ設定 */
+    height: 2.5rem;
+
+    /* 要素配置設定 */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    /* バックグラウンド設定 */
+    background: var(--black);
+
+    /* 余白設定 */
+    padding: 0.5rem 0.75rem;
+}
+
+/* タイトル周り */
+.titleBlock {
+    /* 要素配置設定 */
+    display: flex;
+    align-items: center;
+
+    /* 余白設定 */
+    gap: 1rem;
+}
+
+/* タイトル */
+.title {
+    /* 文字設定 */
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: var(--secondary);
+}
+
+/* ================= CONTROLS ================= */
+
+.controls {
+    /* 要素配置設定 */
+    display: flex;
+    /* 余白設定 */
+    gap: 0.5rem;
+}
+
+.controls span {
+    /* 大きさ設定 */
+    width: 0.5rem;
+    height: 0.5rem;
+
+    /* 装飾設定 */
+    border-radius: 50%;
+}
+
+.green {
+    background: var(--cyan);
+}
+
+.yellow {
+    background: var(--yellow);
+}
+
+.pink {
+    background: var(--pink);
+}
+
+/* ================= CONTENT ================= */
+
+.content {
+    /* 要素配置設定 */
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    /* バックグラウンド設定 */
+    background-color: var(--black_opMid);
+
+    /* 余白設定 */
+    padding: 1rem 0.75rem;
+    gap: 0.5rem;
+
+    /* 詳細設定 */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* ================= CUSTOM SCROLL ================= */
+
+/* Chrome / Edge / Safari */
+.content::-webkit-scrollbar {
+  width: 20px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: transparent; /* 背景消す */
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: var(--darkGray_opMid); /* 半透明 */
+  border-radius: 999px; /* 丸くする */
+  border: 7px solid transparent;
+  background-clip: content-box;
+}
+
+/* ================= CYBER CORNERS ================= */
+
+/* 四隅に「└」みたいな装飾を作る */
+.rightTop,
+.rightBottom,
+.leftTop,
+.leftBottom {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+}
+
+/* 左上 */
+.leftTop {
+  top: 1px;
+  left: 0px;
+  border-top: 3px solid;
+  border-left: 3px solid;
+}
+
+/* 右上 */
+.rightTop {
+  top: 1px;
+  right: 0px;
+  border-top: 3px solid;
+  border-right: 3px solid;
+}
+
+/* 左下 */
+.leftBottom {
+  bottom: 1px;
+  left: 0px;
+  border-bottom: 3px solid;
+  border-left: 3px solid;
+}
+
+/* 右下 */
+.rightBottom {
+  bottom: 1px;
+  right: 0px;
+  border-bottom: 3px solid;
+  border-right: 3px solid;
+}
+
+/* ==========================
+   起動アニメーション
+========================== */
+/* 横幅展開 */
+@keyframes openWidth {
+    from {
+        width: 0%;
+        height: 1px;
+    }
+
+    to {
+        width: 100%;
+        height: 1px;
+    }
+}
+/* 縦幅展開 */
+@keyframes openHeight {
+    from {
+        width: 100%;
+        height: 1px;
+    }
+
+    to {
+        width: 100%;
+        height: 100%;
+    }
+}
+/* ==========================
+   終了アニメーション
+========================== */
+@keyframes closeWindow {
+    from {
+        opacity: 1;
+        transform: scale(1);
+        backdrop-filter: blur(16px);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.97);
+        backdrop-filter: blur(0px);
+    }
+}
+
+/* ========================================
+   中身表示
+======================================== */
+
+@keyframes showInner {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
