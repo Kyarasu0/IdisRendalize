@@ -1,11 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { GlassWindow } from "../../../2-Molecules/Windows/GlassWindow/GlassWindow";
-
 import styles from "./SOF.module.css";
 
 import {
-    Terminal,
     Loader2,
     Unlock,
     Lock
@@ -48,7 +45,6 @@ const generateLog = () => {
 
 export const SOF = ({
     result,
-    title = "SYSTEM ACCESS",
 }: Props) => {
 
     const [phase, setPhase] = useState<"loading" | "result" | "closing">("loading");

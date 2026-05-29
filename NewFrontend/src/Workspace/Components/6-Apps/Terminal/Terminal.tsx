@@ -22,7 +22,7 @@ import { getCustomProperties } from "../../../Functions/3-Photon/getCustomProper
 import { setCustomProperties } from "../../../Functions/3-Photon/setCustomProperties";
 
 // デザインに関するファイルをインポート
-import { ShieldAlert, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import styles from "./Terminal.module.css";
 
 // =======================================================

@@ -127,8 +127,8 @@ export const Firewall = ({
   const MAX_IPS = JSON.parse(getCustomProperties("playerList") || '[]').length;
 
   const [inputIP, setInputIP] = useState('');
-  const [threatCount, setThreatCount] = useState(0);
-  const [alertMode, setAlertMode] = useState(false);
+  const [threatCount] = useState(0);
+  const [alertMode] = useState(false);
 
   const internalUserId = String(localStorage.getItem("internalUserId"));
   const playerInfo = JSON.parse(getCustomProperties(internalUserId) || '{}');

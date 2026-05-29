@@ -85,10 +85,8 @@ export type Props = {
 };
 
 export const PCDesktop = ({
-    getLocalStorage,
     getCustomProperties,
     setCustomProperties,
-    sendData,
     receiveData,
     subscribePhotonPlayers,
 }: Props) => {
@@ -110,10 +108,10 @@ export const PCDesktop = ({
     const [playerInfo, setPlayerInfo] = useState(JSON.parse(getCustomProperties(internalUserId)));
     // PCのIPとその情報を取得
     const pcIp = playerInfo.pcIp || "123.123.123.123";
-    const [pcIpInfo, setPcIpInfo] = useState(JSON.parse(getCustomProperties(pcIp)));
+    const [pcIpInfo] = useState(JSON.parse(getCustomProperties(pcIp)));
     // ServerのIPとその情報を取得
     const serverIp = playerInfo.serverIp || "123.123.123.123";
-    const [serverIpInfo, setServerIpInfo] = useState(JSON.parse(getCustomProperties(serverIp)));
+    const [serverIpInfo] = useState(JSON.parse(getCustomProperties(serverIp)));
     // WiFiの初期化
     const [activeWifi, setActiveWifi] = useState("WiFi_1");
     playerInfo.wifi = activeWifi;

@@ -23,8 +23,7 @@ export const DownloadSite = ({
     toolName,
     toolDescription,
     mainColor,
-    subColor,
-    showSOF
+    subColor
 }: Props) => {
 
   // ダウンロード

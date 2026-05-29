@@ -1,0 +1,79 @@
+/* =========================================================================
+    Components/7-OverviewPages/3-Experience/ExperiencePage.module.css
+========================================================================= */
+
+.container {
+    /* 大きさ設定 */
+    width: 100%;
+    min-height: 100vh;
+
+    /* 要素配置設定 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* 余白設定 */
+    padding: 2rem 1rem;
+
+    /* その他設定 */
+    box-sizing: border-box;
+}
+
+.agendaCard {
+    /* 大きさ設定 */
+    width: min(900px, 100%);
+}
+
+.ip {
+    /* 余白設定 */
+    margin-bottom: 2rem;
+}
+
+.content {
+    /* 要素配置設定 */
+    display: flex;
+    flex-direction: column;
+
+    /* 余白設定 */
+    gap: 2rem;
+    padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.title {
+    /* 文字設定 */
+    color: var(--cyan);
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+}
+
+.desc {
+    /* 文字設定 */
+    color: var(--cyan);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    font-family: var(--secondary), var(--japanese);
+}
+
+.cyberList {
+    /* 余白設定 */
+    margin-top: 0.5rem;
+}
+
+/* =========================================================================
+    Responsive Design
+========================================================================= */
+
+@media (max-width: 768px) {
+    .container {
+        /* 要素配置設定 */
+        align-items: flex-start;
+
+        /* 余白設定 */
+        padding-top: 5rem;
+    }
+
+    .content {
+        /* 余白設定 */
+        gap: 1.5rem;
+    }
+}

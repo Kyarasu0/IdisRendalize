@@ -6,58 +6,7 @@
 // - 自分でデータ取得する構成
 // ============================================================================
 
-// =========================================================
-// Mock Data
-// =========================================================
-const mockPosts: Post[] = [
-  {
-    id: 1,
-    type: "system",
-    userId: "SYSTEM",
-    text: "Secure connection established."
-  },
-  {
-    id: 2,
-    type: "other",
-    userId: "admin",
-    text: "Anyone online?"
-  },
-  {
-    id: 3,
-    type: "me",
-    userId: "player01",
-    text: "I'm here."
-  },
-  {
-    id: 4,
-    type: "other",
-    userId: "admin",
-    text: "Target server IP was updated."
-  },
-  {
-    id: 5,
-    type: "me",
-    userId: "player01",
-    text: "Send new address."
-  },
-  {
-    id: 6,
-    type: "system",
-    userId: "SYSTEM",
-    text: "WARNING : Unauthorized access detected."
-  },
-  {
-    id: 7,
-    type: "other",
-    userId: "ghost",
-    text: "Too late."
-  },
-];
-
 import { useEffect, useRef, useState } from "react";
-
-// Functions
-import { getCustomProperties } from "../../../../Functions/3-Photon/getCustomProperties";
 
 // Styles
 import styles from "./SNSSite.module.css";

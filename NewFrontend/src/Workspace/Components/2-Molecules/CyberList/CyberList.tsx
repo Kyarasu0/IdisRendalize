@@ -8,10 +8,11 @@ import styles from "./CyberList.module.css";
 // 1件分の型
 // ==================================================
 type RuleItem = {
-  id: string;              // key用
-  label: string;           // 表示文字
-  valid: boolean;          // 成功 / 失敗
-  value?: string | number; // 右側表示（任意）
+  id: string;
+  label: string;
+  description?: string;
+  valid: boolean;
+  value?: string | number;
   onClick?: (id: string) => void;
 };
 
@@ -48,12 +49,18 @@ export function CyberList({
               item.onClick?.(item.id);
             }}
           >
-            {/* 左文字 */}
-            <span className={styles.label}>
-              {item.label}
-            </span>
+            <div className={styles.left}>
+              <span className={styles.label}>
+                {item.label}
+              </span>
 
-            {/* 右側表示（あれば出す） */}
+              {item.description && (
+                <span className={styles.description}>
+                  {item.description}
+                </span>
+              )}
+            </div>
+
             {item.value !== undefined && (
               <span className={styles.value}>
                 + {item.value}

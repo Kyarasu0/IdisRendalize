@@ -3,7 +3,7 @@
 // Browser Main Component
 // ============================================================================
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 // Components
 import { ValidatedInputField } from "../../../1-Atoms/Control/ValidatedInputField/ValidatedInputField";
@@ -13,9 +13,6 @@ import type { Post } from "../SNSSite/SNSSite";
 
 // Registry
 import { ToolsRegistry } from "../../../../../Core/Registries/DesktopRegistries/ToolsRegistry";
-
-// Functions
-import { getCustomProperties } from "../../../../Functions/3-Photon/getCustomProperties";
 
 // Styles
 import styles from "./Browser.module.css";

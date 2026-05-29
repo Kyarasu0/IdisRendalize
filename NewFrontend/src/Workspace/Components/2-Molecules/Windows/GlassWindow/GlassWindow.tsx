@@ -8,7 +8,6 @@ import type { ReactNode } from "react";
 // デザインに関するファイルをインポート
 import type { LucideIcon } from "lucide-react";
 import styles from "./GlassWindow.module.css";
-import { main } from "framer-motion/client";
 
 type Props = {
   icon: LucideIcon;
@@ -31,7 +30,6 @@ type WindowState =
 export const GlassWindow = ({
   icon: Icon,
   title,
-  subTitle,
   children,
   mainColor = "var(--cyan)",
   subColor = "var(--pink)",

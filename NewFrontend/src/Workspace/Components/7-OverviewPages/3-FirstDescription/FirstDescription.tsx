@@ -1,11 +1,7 @@
 import styles from "./FirstDescription.module.css";
 import { SlantedFrame } from "../../1-Atoms/UI/SlantedFrame/SlantedFrame";
-import { CyberFormCard } from "../../2-Molecules/CyberFormCard/CyberFormCard";
-import { useAppearance } from "../../../../Core/Contexts/AppearanceContext";
 
-export const FirstDescription = ({ score = 0 }: { score?: number }) => {
-    const appearance = useAppearance();
-
+export const FirstDescription = () => {
     return (
         <div className={styles.container}>
             {/* 1. Introductionセクションタイトル */}

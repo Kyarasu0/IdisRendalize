@@ -75,10 +75,6 @@ type FaceProps = {
   className?: string;
 };
 
-type PhotonApiKey = {
-  photonApiKey: string;
-}
-
 function CardFace({
   setMode,
   activeMode,
@@ -88,7 +84,6 @@ function CardFace({
   roomName,
   setRoomName,
   onStart,
-  getLocalStorage,
   className,
 }: FaceProps) {
   return (

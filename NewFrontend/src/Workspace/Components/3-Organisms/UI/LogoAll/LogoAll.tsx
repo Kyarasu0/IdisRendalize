@@ -22,7 +22,7 @@ export const LogoAll = ({ type = "horizontal", size = "md" }: LogoProps ) => {
         case "sm": scale *= 2/3; break;
         case "lg": scale *= 2; break;
     }
-    const { palette, font } = useAppearance();
+    const { palette } = useAppearance();
     return (
         <div 
             className={`${type === "horizontal" ? styles.horizontal : styles.vertical} ${styles[size]}`}

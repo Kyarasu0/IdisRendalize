@@ -3,7 +3,6 @@
 // ============================================================
 
 // 基本的な関数をインポート
-import { useEffect, useState } from "react"; 
 
 // 他のコンポーネントをインポート
 import { CyberFormCard } from "../../../2-Molecules/CyberFormCard/CyberFormCard";
@@ -62,7 +61,6 @@ export const WaitingForm = ({
   // ローカルストレージから情報を取得
   getLocalStorage,
   // プロパティから情報を取得/保存
-  getCustomProperties,
   setCustomProperties,
   // 次ページに遷移
   onStartGame,
