@@ -1,5 +1,5 @@
 // 基本的な関数をインポート
-import { BrowserRouter, Routes, Route, useLocation, useSearchParams } from "react-router-dom";
+import { BrowserRouter, useSearchParams } from "react-router-dom";
 import { useEffect } from "react";
 import { AnimatePresence } from "framer-motion";
 // 各Registryをインポート
@@ -52,7 +52,6 @@ function WebRenderer({
 
         return (
           <section
-            key={route.path}
             style={{width: "100%", height: "100%"}}
           >
             <Transition>
@@ -77,8 +76,15 @@ function SlideRenderer({
     searchParams.get("page") ?? 0
   );
 
-  const route =
-    OverviewOutline[pageIndex];
+  const safePageIndex = Math.max(
+    0,
+    Math.min(
+      pageIndex,
+      OverviewOutline.length - 1
+    )
+  );
+
+  const route = OverviewOutline[safePageIndex];
 
   const Page = OverviewPagesRegistry[route.page];
 

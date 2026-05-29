@@ -18,7 +18,22 @@
   z-index: 0;
 
   /* 詳細設定 */
-  overflow: hidden;
+  overflow: auto;
+}
+
+/* ================= CUSTOM SCROLL ================= */
+
+/* Chrome / Edge / Safari */
+.app::-webkit-scrollbar {
+  width: 20px;
+}
+
+.app::-webkit-scrollbar-track {
+  background: transparent; /* 背景消す */
+}
+
+.app::-webkit-scrollbar-thumb {
+  background: transparent;
 }
 
 /* メイン表示領域(要素配置をflexにしたい) */
@@ -30,5 +45,5 @@
   /* 要素配置設定 */
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-app: center;
 }

@@ -1,0 +1,106 @@
+/* =========================================================================
+    Components/7-OverviewPages/2-Agenda/Agenda.module.css
+========================================================================= */
+
+.container {
+    /* 大きさ設定 */
+    width: 100%;
+    min-height: 100vh;
+
+    /* 要素配置設定 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* 余白設定 */
+    padding: 2rem 1rem;
+
+    /* その他設定 */
+    box-sizing: border-box;
+}
+
+.agendaCard {
+    /* 大きさ設定 */
+    width: min(900px, 100%);
+}
+
+.content {
+    /* 要素配置設定 */
+    display: flex;
+    flex-direction: column;
+
+    /* 余白設定 */
+    gap: 2rem;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.agendaItem {
+    /* 要素配置設定 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    /* 余白設定 */
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    gap: 0.75rem;
+
+    /* 装飾設定 */
+    border-left: 4px solid var(--cyan);
+}
+
+.agendaItemTitle {
+    /* 文字設定 */
+    color: var(--cyan);
+    font-size: 1.5rem;
+}
+
+.agendaItemDesc {
+    /* 文字設定 */
+    color: var(--white);
+    font-size: 1rem;
+}
+
+.title {
+    /* 文字設定 */
+    color: var(--cyan);
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+    line-height: 1.4;
+    font-family: var(--secondary), var(--japanese);
+}
+
+.desc {
+    /* 文字設定 */
+    color: var(--cyan);
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+    line-height: 1.7;
+    font-family: var(--secondary), var(--japanese);
+}
+
+/* =========================================================================
+    Responsive Design
+========================================================================= */
+
+@media (max-width: 768px) {
+
+    .container {
+        /* 大きさ設定 */
+        width: fit-content;
+
+        /* 要素配置設定 */
+        align-items: flex-start;
+
+        /* 余白設定 */
+        padding: 1rem;
+    }
+
+    .content {
+        /* 余白設定 */
+        gap: 1.5rem;
+    }
+
+    .agendaItem {
+        /* 余白設定 */
+        padding-left: 1rem;
+    }
+
+}
