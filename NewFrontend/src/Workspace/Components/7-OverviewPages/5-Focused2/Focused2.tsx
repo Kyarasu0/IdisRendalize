@@ -19,19 +19,22 @@ export const Focused2 = () => {
             title: "工夫点2 - 安定排除による緊張感",
             content: (
                 <>
-                    <span className={styles.marker}>3. 心理戦要素の導入</span><br />
+                    <p>
+                    <span className={styles.marker}>3. 心理戦要素の導入</span>
                     人は本能的に安定を求める傾向がありますが、
                     本作ではアイテム購入時にフィッシング要素を導入するなど、
                     <span className={styles.red_marker}>情報の真偽が常に揺らぐ環境</span>を意図的に作り出しています。<br />
-                    これにより、
-                    <span className={styles.red_marker}>先の読めない不安定さ</span>と
-                    <span className={styles.red_marker}>緊迫感</span>を維持し、心理戦としての面白さを強調しています。<br /><br />
+                    これにより、<span className={styles.red_marker}>先の読めない不安定さ</span>と
+                    <span className={styles.red_marker}>緊迫感</span>を維持し、心理戦としての面白さを強調しています。
+                    </p><br /><br />
+                    <p>
                     <span className={styles.marker}>4. 報酬とリスク</span><br />
                     アイテム購入時の通信履歴からIPアドレスが特定される可能性があるほか、
                     勝利に直結するゲーム内通貨を消費してアイテムを購入する必要があるなど、
                     <span className={styles.red_marker}>優位に立つ行動には必ず相応のリスクを伴う</span>よう設計しています。
                     強力な選択肢に明確な代償を設けることで、
                     <span className={styles.red_marker}>万能な一手が存在しない</span>駆け引きを実現しています。
+                    </p>
                 </>
             )
         },

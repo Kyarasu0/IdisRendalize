@@ -7,16 +7,20 @@ export const Focused1 = () => {
             title: "工夫点1 - 戦略の多様化",
             content: (
                 <>
+                    <p>
                     <span className={styles.marker}>1. 勝利条件の分散化</span><br />
                     勝利条件を複数用意することで、プレイヤーごとに異なる戦略を成立させられるよう設計しました。<br />
                     <span className={styles.red_marker}>単一の攻略法に依存しない</span>構造にすることで、敗北した際にも
                     <span className={styles.red_marker}>「その手があったか」</span>
-                    と感じられるような発見や納得感を生み出すことを意識しています。<br /><br />
+                    と感じられるような発見や納得感を生み出すことを意識しています。
+                    </p><br /><br />
+                    <p>
                     <span className={styles.marker}>2. 勝利過程での自由度(計画カスタマイズ性)の強化</span><br />
                     プレイヤーには平等に時間やアイテム購入の機会、攻撃のチャンスなどが与えられます。
                     その限られた条件の中で、<span className={styles.red_marker}>どこにどれだけ時間や資源を投入するか</span>
                     を自ら考え、計画を立てながら進行できるようにすることで、
                     <span className={styles.red_marker}>プレイヤー自身の主体的な判断</span>による攻略体験を重視しています。
+                    </p>
                 </>
             )
         },

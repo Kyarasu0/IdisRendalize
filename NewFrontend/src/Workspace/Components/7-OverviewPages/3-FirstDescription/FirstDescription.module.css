@@ -38,6 +38,7 @@
 
 .content {
     /* 大きさ設定 */
+    width: 60%;
     height: 100%;
 
     /* 要素配置設定 */
@@ -53,7 +54,7 @@
 
 .agendaItem {
     /* 大きさ設定 */
-    width: 70%;
+    width: 100%;
 
     /* 要素配置設定 */
     display: flex;
@@ -62,7 +63,7 @@
     justify-content: center;
 
     /* 余白設定 */
-    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    
     gap: 1.3rem;
 }
 
@@ -93,6 +94,9 @@
     color: var(--cyan);
     font-size: clamp(1.1rem, 2vw, 1.6rem);
     line-height: 1.4;
+
+    /* 余白設定 */
+    padding-left: 1.5rem;
 }
 
 .desc {
@@ -117,10 +121,12 @@
         align-items: center;
 
         /* 余白設定 */
-        gap: 2.5rem;
+        gap: 2rem;
     }
 
     .content {
+        /* 大きさ設定 */
+        width: 90%;
         /* 余白設定 */
         gap: 1.5rem;
     }

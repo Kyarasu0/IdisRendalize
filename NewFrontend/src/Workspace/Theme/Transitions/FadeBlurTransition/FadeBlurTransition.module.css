@@ -1,5 +1,5 @@
 /* メイン表示領域(要素配置をflexにしたい) */
-.main {
+.transitionMain {
   /* 大きさ設定 */
   width: 100%;
   height: 100%;

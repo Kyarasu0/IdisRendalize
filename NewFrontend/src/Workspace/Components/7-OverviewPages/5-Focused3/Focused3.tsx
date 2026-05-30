@@ -31,15 +31,19 @@ export const Focused3 = () => {
             title: "工夫点3 - 飽きさせないための設計",
             content: (
                 <>
+                    <p>
                     <span className={styles.marker}>5. 終了の可視化</span><br />
                     ゲームが無制限に長引かないようにし、
                     SNSサイトで順次、情報を開示していくなどして、
                     <span className={styles.red_marker}>時間経過とともに自然と決着へ向かいやすくなる設計</span>
-                    を取り入れています。<br /><br />
+                    を取り入れています。
+                    </p><br /><br />
+                    <p>
                     <span className={styles.marker}>6. 時間の配慮</span><br />
                     1ゲームが過度に長時間化しないよう調整することで、
                     <span className={styles.red_marker}>複数回プレイしやすいテンポ感</span>
                     を重視しています。過去の制作経験から、集中力やリピート率低下の反省を活かしました。
+                    </p>
                 </>
             )
         }

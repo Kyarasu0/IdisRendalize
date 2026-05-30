@@ -47,3 +47,10 @@
   align-items: center;
   justify-app: center;
 }
+
+@media (max-width: 768px) {
+  .container {
+    /* 大きさ設定 */
+    height: fit-content;
+  }
+}
